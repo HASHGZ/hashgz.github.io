@@ -1,0 +1,53 @@
+.appearance{display:flex;position:relative;align-items:center;justify-content:center;cursor:pointer}
+.appearance span{pointer-events:none;position:absolute;left:10px;font-size:20px;color:#26604f}
+#appearance{padding-left:34px;font-weight:600}
+@media(max-width:570px){
+ .appearance{width:36px;height:38px;flex:none;background:#e8f5ed;border-radius:var(--corner)}
+ .appearance span{position:static}
+ #appearance{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0}
+ .appearance:focus-within{outline:3px solid #408679}
+ nav #mark{display:none}
+ nav{gap:4px}
+}
+@media(max-width:380px){nav .logo img{display:none}}
+@media(max-width:345px){nav #saved{font-size:0;gap:3px}nav #saved #mark{display:block}nav #count{font-size:13px}}
+
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --page:#101918;
+ --surface:#192624;
+ --raised:#243b36;
+ --line:#344c46;
+ --text:#edf6f1;
+ --muted:#b3c8c1;
+ --mint:#8edebf;
+ background:var(--page);
+}
+[data-theme="dark"]{
+ & body,& .study .bar{background:var(--page);color:var(--text)}
+ & header,& .card,& #courses section,& #results>article,& #results>details,& .unitList{
+  background:var(--surface);border-color:var(--line)
+ }
+ & .hero{background:#1a3932}
+ & .card:hover{background:#20322e;border-color:#659989}
+ & .arrow{background:var(--raised);color:var(--text)}
+ & .card:hover .arrow{background:var(--bg);color:var(--fg)}
+ & .icon,& .card:hover .arrow{background:color-mix(in srgb,var(--fg) 22%,var(--surface));color:color-mix(in srgb,var(--fg) 33%,white)}
+ & p,& .desc,& footer,& .frequency,& .task input:checked+span{color:var(--muted)}
+ & #results p,& .tour-inner p{color:#cfdfd9}
+ & .tag,& em,& small,& summary,& details a,& #back,& #courses .trackLink,& #results .subhead,& #results>a,& .meter,& .appearance span{color:var(--mint)}
+ & select,& textarea,& #query,& form{background:#101d1b;color:var(--text);border-color:#516b63}
+ & input::placeholder{color:#a8beb7}
+ & .search{filter:brightness(1.7)}
+ & #count,& a.frequency,& #tour-launch,& .appearance{background:var(--raised);color:var(--mint)}
+ & button:hover,& #tour-launch:hover,& .tour-actions button:not(.primary):hover{background:#305148}
+ & .primary{background:#20765f;color:white}
+ & .primary:hover{background:#246854}
+ & #tour,& details{background:#203831;border-color:var(--line)}
+ & details details,& pre{background:#0f1d1a}
+ & article,& .task,& #courses button,& .study .bar{border-color:var(--line)}
+ & .task input,& .meter progress{accent-color:var(--mint)}
+ & .tour-target,& :focus-visible,& form:focus-within,& .appearance:focus-within{outline-color:var(--mint)}
+ & .saved .symbol{background:var(--mint)}
+ & #notice{color:#ffb29b}
+}

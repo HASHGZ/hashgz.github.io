@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="appearance.js"></script>
 <title>Prepfolio · Study library</title>
 <link rel="stylesheet" href="styles.css?v=tracker">
 <script defer src="data.js"></script>
@@ -14,12 +15,19 @@
 <script defer src="app.js?v=tracker"></script>
 <link rel="stylesheet" href="tour.css">
 <script defer src="tour.js"></script>
+<link rel="stylesheet" href="appearance.css">
 </head>
 <body>
 <header><nav>
 <div class="logo"><img class="logo" src="assets/logo.svg" alt="">Prepfolio</div>
 <button id="tour-launch" aria-controls="tour" aria-expanded="false">Tour</button>
-<button id="saved"><span id="mark"></span>Bookmarks <span id="count">0</span></button>
+<label class="appearance"><span aria-hidden="true"></span>
+<select id="appearance" aria-label="Colour theme">
+<option value="system">System</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select></label>
+<button id="saved" aria-label="Bookmarks"><span id="mark"></span>Bookmarks <span id="count">0</span></button>
 </nav></header>
 <section id="tour" aria-labelledby="tour-title" hidden>
  <div class="tour-inner">
