@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prepfolio · Study library</title>
-<link rel="stylesheet" href="styles.css?v=tracker">
+<link rel="stylesheet" href="styles.css?v=sort">
 <script defer src="data.js"></script>
 <script defer src="web.js"></script>
 <script defer src="cyber.js"></script>
 <script defer src="graphics.js"></script>
 <script defer src="syllabus.js"></script>
-<script defer src="checklist.js?v=1"></script>
-<script defer src="app.js?v=tracker"></script>
+<script defer src="checklist.js?v=sort"></script>
+<script defer src="app.js?v=sort"></script>
 <link rel="stylesheet" href="tour.css">
 <script defer src="tour.js"></script>
 </head>
@@ -43,6 +43,11 @@
 <select id="session" aria-label="Paper session"></select>
 <select id="marks" aria-label="Marks"><option value="">All marks</option><option value="5">5 marks</option><option value="7">7 marks</option><option value="8">8 marks</option><option value="10">10 marks</option><option value="15">15 marks</option><option value="*">Shared marks</option><option value="?">Unclear</option></select>
 <select id="status" aria-label="Topic status" hidden><option value="">All topics</option><option value="todo">To do</option><option value="done">Completed</option></select>
+<select id="topic-sort" aria-label="Sort topics within each unit" hidden>
+<option value="">Syllabus order</option>
+<option value="most">Most repeated first</option>
+<option value="least">Least repeated first</option>
+</select>
 <input id="query" type="search" placeholder="Search within results" aria-label="Search within results">
 </div>
 <p role="alert" id="notice"></p>

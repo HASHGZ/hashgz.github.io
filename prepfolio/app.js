@@ -47,6 +47,7 @@ const views=['practice','solutions','repeated','notes','revision','bookmarks','s
 const params=new URLSearchParams(location.search)
 const topicFilter=checklist.find(t=>t.id===params.get('topic'))
 const statusFilter=$('#status')
+const topicSort=$('#topic-sort')
 function pageUrl(file,values){
  const target=new URL(file,location.href)
  for(const [key,value] of Object.entries(values))if(value)target.searchParams.set(key,value)
@@ -239,7 +240,7 @@ function render(){
  }
 }
 function update(){
- const values={view:views[mode],subject:course.value,unit:unit.value,session:session.value,marks:marks.value,q:query.value,status:statusFilter.value,topic:topicFilter?.id}
+ const values={view:views[mode],subject:course.value,unit:unit.value,session:session.value,marks:marks.value,q:query.value,status:statusFilter.value,sort:topicSort.value,topic:topicFilter?.id}
  history.replaceState(null,'',pageUrl('study.html',values))
  $('#back').href=pageUrl('website.html',{subject:course.value})
  render()
@@ -257,10 +258,11 @@ if(list){
  restore(unit,'unit')
  sessions()
  session.hidden=marks.hidden=mode===3||mode===7
- statusFilter.hidden=mode!==7
+ topicSort.hidden=statusFilter.hidden=mode!==7
  if(mode===7){
   restore(statusFilter,'status')
-  statusFilter.onchange=update
+  restore(topicSort,'sort')
+  topicSort.onchange=statusFilter.onchange=update
   query.placeholder='Search topics'
  }
  if(topicFilter){

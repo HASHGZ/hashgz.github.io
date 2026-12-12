@@ -211,7 +211,7 @@ function renderChecklist(){
  const done=new Set(read(trackingKey,[]))
  const meters=[]
  const status=$('#status')
- add(list,'p','Tick off topics as you study. Progress is saved in this browser. Each exam session counts once, even if several questions cover a topic. Repeats exclude the first appearance. Select a paper count to practise those questions.')
+ add(list,'p','Tick off topics as you study. Progress is saved in this browser. Each exam session counts once, even if several questions cover a topic. Repeats exclude the first appearance. Sorting applies within each unit. Select a paper count to practise those questions.')
  for(const [s,[name,code,...units]] of Object.entries(subjects)){
   if(course.value&&course.value!==s)continue
   const all=checklist.filter(t=>t.subject===s)
@@ -227,6 +227,11 @@ function renderChecklist(){
    const filtered=items.filter(t=>matches([name,code,title,t.title].join(' '))&&
     (!status.value||status.value===(done.has(t.id)?'done':'todo')))
    if(!filtered.length)return
+   // Only reorder visible topics. Equal repeat counts retain syllabus order.
+   if(topicSort.value){
+    const direction=topicSort.value==='most'?-1:1
+    filtered.sort((a,b)=>direction*(Math.max(0,a.count-1)-Math.max(0,b.count-1)))
+   }
    visible+=filtered.length
    const box=add(group,'section','','unitList')
    const heading='Unit '+roman[n]+' · '+title

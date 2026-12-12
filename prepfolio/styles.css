@@ -140,7 +140,7 @@ a.frequency{background:#e9f5ee;padding:6px 9px;border-radius:var(--corner)}
  .task label{padding:0}
  .frequency{display:inline-block;margin:6px 0 0 31px}
  .meter{font-size:13px}
- #status{grid-column:1/-1}
+ #status,#topic-sort{grid-column:auto}
 }
 
 @media (max-width:740px), (pointer:coarse) and (max-height:540px){
