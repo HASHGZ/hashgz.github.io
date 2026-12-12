@@ -12,12 +12,27 @@
 <script defer src="syllabus.js"></script>
 <script defer src="checklist.js?v=1"></script>
 <script defer src="app.js?v=tracker"></script>
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour.js"></script>
 </head>
 <body>
 <header><nav>
 <div class="logo"><img class="logo" src="assets/logo.svg" alt="">Prepfolio</div>
+<button id="tour-launch" aria-controls="tour" aria-expanded="false">Tour</button>
 <button id="saved"><span id="mark"></span>Bookmarks <span id="count">0</span></button>
 </nav></header>
+<section id="tour" aria-labelledby="tour-title" hidden>
+ <div class="tour-inner">
+  <div aria-live="polite" aria-atomic="true">
+   <small></small><h2 id="tour-title"></h2><p></p>
+  </div>
+  <div class="tour-actions">
+   <button class="skip">Skip tour</button>
+   <button class="previous">Back</button>
+   <button class="next primary">Start tour</button>
+  </div>
+ </div>
+</section>
 <main>
 <section class="hero">
 <div class="tag">Semester 8 · 2022–2025</div>
