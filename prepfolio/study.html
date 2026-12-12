@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepfolio · Study library</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="web.js"></script>
+<script defer src="cyber.js"></script>
+<script defer src="graphics.js"></script>
+<script defer src="syllabus.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<a class="logo" href="website.html"><img class="logo" src="assets/logo.svg" alt="">Prepfolio</a>
+<button id="saved"><span id="mark"></span>Bookmarks <span id="count">0</span></button>
+</nav></header>
+<main class="study">
+<a id="back" href="website.html">&larr; Study library</a>
+<h1 id="title">Study</h1>
+<div class="bar">
+<div id="filters">
+<select id="course" aria-label="Filter subject"><option value="">All subjects</option></select>
+<select id="unit" aria-label="Unit"><option value="">All units</option><option value="1">Unit I</option><option value="2">Unit II</option><option value="3">Unit III</option><option value="4">Unit IV</option></select>
+<select id="session" aria-label="Paper session"></select>
+<select id="marks" aria-label="Marks"><option value="">All marks</option><option value="5">5 marks</option><option value="7">7 marks</option><option value="8">8 marks</option><option value="10">10 marks</option><option value="15">15 marks</option><option value="*">Shared marks</option><option value="?">Unclear</option></select>
+<input id="query" type="search" placeholder="Search within results" aria-label="Search within results">
+</div>
+<p role="alert" id="notice"></p>
+</div>
+<section id="results" aria-label="Study material"></section>
+<footer>Questions condensed from the supplied scans. Answers are AI-generated study drafts. Personal edits and bookmarks stay in this browser.</footer>
+</main>
+</body>
+</html>

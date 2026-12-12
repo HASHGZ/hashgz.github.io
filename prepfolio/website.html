@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepfolio · Study library</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="web.js"></script>
+<script defer src="cyber.js"></script>
+<script defer src="graphics.js"></script>
+<script defer src="syllabus.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="logo"><img class="logo" src="assets/logo.svg" alt="">Prepfolio</div>
+<button id="saved"><span id="mark"></span>Bookmarks <span id="count">0</span></button>
+</nav></header>
+<main>
+<section class="hero">
+<div class="tag">Semester 8 · 2022–2025</div>
+<h1>Study smart. <em>Stay ready.</em></h1>
+<p>13 exam papers, worked answers and unit-wise notes.</p>
+<form><img class="search" src="assets/search.svg" alt=""><input type="search" aria-label="Search library" placeholder="Search questions, topics or notes" required><button class="primary" aria-label="Search"><img class="submit" src="assets/submit.svg" alt=""></button></form>
+<img class="books" src="assets/books.svg" alt="">
+</section>
+<div class="row library"><h2>Study library</h2><select id="subject" aria-label="Subject"><option value="">All subjects</option></select></div>
+<p id="stats"></p>
+<div class="grid"></div>
+<section id="outline"><h2>Syllabus</h2><p>3 hours · 75 marks · Attempt five 15-mark questions, including at least one from each unit. Internal assessment carries 25 marks.</p><div id="courses"></div></section>
+<footer>Questions condensed from the supplied scans. Answers are AI-generated study drafts. Personal edits and bookmarks stay in this browser.</footer>
+</main>
+</body>
+</html>
