@@ -4,8 +4,8 @@ function theme(dark){
  toggle.textContent=dark?'☀':'☾'
  toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')
 }
-let dark=false
-try{dark=localStorage.hashgzTheme==='dark'}catch{}
+let dark=true
+try{dark=localStorage.hashgzTheme!=='light'}catch{}
 theme(dark)
 toggle.onclick=()=>{
  dark=!dark
