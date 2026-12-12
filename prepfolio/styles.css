@@ -112,3 +112,28 @@ a.logo,#back{color:inherit;text-decoration:none}
  #results>article,#results>details{padding:14px}
  .study details,.study article{scroll-margin-top:170px}
 }
+
+.theme-tracker{--bg:#d8f2f4;--fg:#17747e}
+#courses .trackLink{color:#176251;font-weight:700}
+.tracker{margin:32px 0 40px}
+.tracker h2{margin-bottom:6px}
+.unitList{background:white;margin:16px 0;padding:20px 24px;border:1px solid #dce6df;border-radius:4px}
+#results .unitList h3{margin:0;font-size:18px}
+.meter{display:flex;gap:14px;align-items:center;margin:12px 0 18px;color:#366956;font-size:14px;font-weight:600}
+.meter progress{accent-color:#22795f;flex:1;height:12px;min-width:40px}
+.task{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e4ede8;gap:12px}
+.task label{display:flex;align-items:center;gap:12px;flex:1;padding:15px 0;cursor:pointer;line-height:1.4}
+.task input{flex:none;width:19px;height:19px;accent-color:#176251;cursor:pointer;margin:0}
+.task input:focus-visible{outline:2px solid #176251;outline-offset:3px}
+.task input:checked+span{text-decoration:line-through;color:#607971}
+.frequency{font-size:13px;color:#5d716b;white-space:nowrap}
+a.frequency,#results>a{color:#176251;text-underline-offset:3px;font-weight:600}
+a.frequency{background:#e9f5ee;padding:6px 9px;border-radius:4px}
+@media(max-width:650px){
+ .unitList{padding:16px}
+ .task{display:block;padding:12px 0}
+ .task label{padding:0}
+ .frequency{display:inline-block;margin:6px 0 0 31px}
+ .meter{font-size:13px}
+ #status{grid-column:1/-1}
+}

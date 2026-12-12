@@ -43,8 +43,10 @@ function countSaved(){$('#count').textContent=saved.size}
 countSaved()
 $('#mark').innerHTML=icon(5)
 for(const [s,[name]] of Object.entries(subjects))(subject||course).add(new Option(name,s))
-const views=['practice','solutions','repeated','notes','revision','bookmarks','search']
+const views=['practice','solutions','repeated','notes','revision','bookmarks','search','syllabus']
 const params=new URLSearchParams(location.search)
+const topicFilter=checklist.find(t=>t.id===params.get('topic'))
+const statusFilter=$('#status')
 function pageUrl(file,values){
  const target=new URL(file,location.href)
  for(const [key,value] of Object.entries(values))if(value)target.searchParams.set(key,value)
@@ -57,9 +59,10 @@ $('#saved').onclick=()=>show(5,'','')
 if(subject){
 subject.value=subjects[params.get('subject')]?params.get('subject'):''
 
-sections.forEach(([name,desc],i)=>{
- const b=button($('.grid'),'',()=>show(i),'card theme-'+icons[i]+(i>2?' wide':''))
- b.innerHTML='<span class="arrow">'+icon(6)+'</span><span class="icon">'+icon(i)+'</span>'
+const cards=[...sections,['Syllabus only','Track topics by subject and unit, and see how often they appeared.']]
+cards.forEach(([name,desc],i)=>{
+ const b=button($('.grid'),'',()=>show(i===5?7:i),'card theme-'+(i===5?'tracker':icons[i]))
+ b.innerHTML='<span class="arrow">'+icon(6)+'</span><span class="icon">'+icon(i===5?1:i)+'</span>'
  add(b,'strong',name)
  add(b,'span',desc,'desc')
 })
@@ -80,6 +83,8 @@ function library(){
   const group=add(courses,'section')
   add(group,'h3',name)
   add(group,'small',code+' · '+({W:'48253',C:'48249',G:'48246'})[s]+' · '+(s==='G'?3:2)+' credits')
+  progressMeter(group,checklist.filter(t=>t.subject===s),name)(new Set(read(trackingKey,[])))
+  button(group,'View syllabus checklist',()=>show(7,'',s),'trackLink')
   units.forEach((t,i)=>button(group,roman[i+1]+'   '+t,()=>show(3,'',s,i+1)))
  }
 }
@@ -208,7 +213,12 @@ function repeat(rows){
 }
 function render(){
  list.replaceChildren()
- const rows=scope(course.value).filter(d=>!unit.value||d.unit==unit.value)
+ if(mode===7){renderChecklist();return}
+ const rows=scope(course.value).filter(d=>(!unit.value||d.unit==unit.value)&&(!topicFilter||topicFilter.papers.includes(d)))
+ if(topicFilter){
+  add(list,'h3',topicFilter.title)
+  add(list,'a','Return to syllabus checklist').href=pageUrl('study.html',{view:'syllabus',subject:topicFilter.subject,unit:topicFilter.unit})
+ }
  if(mode===3)notes(rows)
  else{
   const shown=rows.filter(d=>(!session.value||d.session===session.value)&&(!marks.value||d.weight===marks.value)&&(mode!==5||saved.has(d.id))&&matches([d.info,d.q,d.quick,mode===0?'':(edits[d.id]||d.a)].join(' ')))
@@ -229,14 +239,14 @@ function render(){
  }
 }
 function update(){
- const values={view:views[mode],subject:course.value,unit:unit.value,session:session.value,marks:marks.value,q:query.value}
+ const values={view:views[mode],subject:course.value,unit:unit.value,session:session.value,marks:marks.value,q:query.value,status:statusFilter.value,topic:topicFilter?.id}
  history.replaceState(null,'',pageUrl('study.html',values))
  $('#back').href=pageUrl('website.html',{subject:course.value})
  render()
 }
 if(list){
  mode=Math.max(0,views.indexOf(params.get('view')))
- const name=sections[mode]?.[0]||(mode===5?'Bookmarks':'Search results')
+ const name=mode===7?'Syllabus only':sections[mode]?.[0]||(mode===5?'Bookmarks':'Search results')
  $('#title').textContent=name
  document.title=name+' - Prepfolio'
  function restore(field,key){
@@ -246,8 +256,19 @@ if(list){
  restore(course,'subject')
  restore(unit,'unit')
  sessions()
- session.hidden=marks.hidden=mode===3
- if(mode!==3){
+ session.hidden=marks.hidden=mode===3||mode===7
+ statusFilter.hidden=mode!==7
+ if(mode===7){
+  restore(statusFilter,'status')
+  statusFilter.onchange=update
+  query.placeholder='Search topics'
+ }
+ if(topicFilter){
+  course.value=topicFilter.subject
+  course.disabled=true
+  sessions()
+ }
+ if(!session.hidden){
   restore(session,'session')
   restore(marks,'marks')
  }
