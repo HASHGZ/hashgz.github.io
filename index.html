@@ -1,116 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HASHGZ</title>
-    <!-- Tailwind CSS CDN for modern styling and responsiveness -->
-    <script src="script.js"></script>
-    <!-- Link to external CSS file -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HASHGZ · Harsh Khobra</title>
+<link rel="stylesheet" href="hub.css">
+<script defer src="theme.js"></script>
+
 </head>
-<body>
-    <h1 class="text-5xl font-extrabold mb-4">HASHGZ</h1>
-    <div class="dark-mode-buttons">
-        <button onclick="darkMode()">Darkmode</button>
-        <button onclick="lightMode()">LightMode</button>
-    </div>
-    <nav class="navbar">
-        <ul>
-            <li><a href="#" data-section="home">HOME</a></li>
-            <li><a href="https://hashgz.github.io/harsh-portfolio/">ABOUT</a></li>
-            <li><a href="#" data-section="contents">CONTENTS</a></li>
-            <li><a href="#" data-section="notes">NOTES</a></li>
-        </ul>
-    </nav>
-    <hr class="my-6 border-t-2 border-gray-300">
-
-    <main>
-        <!-- Home Section -->
-        <section id="homeSection" class="content-section show">
-            <h3 class="text-3xl font-semibold">Welcome to my website</h3>
-            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
-                Hello, juniors! This website is designed to be a comprehensive resource, sharing my experiences, knowledge, and study materials to help you navigate your college journey.
-                Here, you'll find notes, previous year question papers analysis, and a unit-wise breakdown of the syllabus, all formatted for easy readability.
-                My aim is to provide practical insights and clear explanations that go beyond just links, offering you a direct and organized learning experience.
-                Feel free to explore the different sections and make the most of the resources available. Good luck with your studies!
-            </p>
-        </section>
-
-        <!-- About Section (Placeholder) -->
-        <section id="aboutSection" class="content-section">
-            <h3 class="text-3xl font-semibold">About Me / This Initiative</h3>
-            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
-                This section is dedicated to sharing a bit about myself and the motivation behind creating this knowledge hub.
-                I'm a senior student passionate about helping my juniors succeed. Throughout my college years, I've gathered notes, understood common pitfalls in exams, and organized syllabus content in a way that I found most effective for learning.
-                This platform is my way of giving back to the community and ensuring that future batches have a smoother academic path.
-                My goal is to simplify complex topics, highlight important areas, and provide a clear roadmap for your studies.
-                Stay tuned for more updates and feel free to reach out if you have any questions or suggestions!
-            </p>
-        </section>
-
-        <!-- Contents Section (from content.html) -->
-        <section id="contentsSection" class="content-section">
-            <h3 class="text-3xl font-semibold">CONTENTS</h3>
-            <div class="mt-4">
-                <ul>
-                    <li><h2 class="text-2xl font-bold mb-2">C Codes</h2></li>
-                    <li>
-                        <ul class="list-disc list-inside ml-4 space-y-2">
-                            <li><a href="https://drive.google.com/file/d/1B7XYFAfKnAgp_6ckzN8svOPJ2xjfURQj/view?usp=drive_link" target="_blank">Greatest Number</a></li>
-                            <li><a href="https://drive.google.com/file/d/1zyywmO9hZMn6txCY0XTiUWkjjQE54Buy/view?usp=drive_link" target="_blank">Vowel or Not</a></li>
-                            <li><a href="https://drive.google.com/file/d/1ST2Fpf_Emv6MvCgmR9HiTtalgbbE20eL/view?usp=drive_link" target="_blank">Leap Year or Not</a></li>
-                            <li><a href="https://drive.google.com/file/d/1TmLSLOkF7QcMeTWDM5TkQn4LwtKlmZmf/view?usp=drive_link" target="_blank">Roots of Quadratic Equation</a></li>
-                            <li><a href="https://drive.google.com/file/d/1vW7pEIYicIb4JCuAWPKnqKmvFTWj-Gxz/view?usp=drive_link" target="_blank">Sum of Numbers Between 2 Numbers</a></li>
-                            <li><a href="https://drive.google.com/file/d/1KgOXpq63YfeW8fr1jiUIQtXVr71cM1ep/view?usp=drive_link" target="_blank">Average of Numbers Between Two Numbers</a></li>
-                            <li><a href="https://drive.google.com/file/d/1e9KvZ1cYHR8LX1CuSFFExyQRUIZNpH6j/view?usp=drive_link" target="_blank">Multiplication Table</a></li>
-                            <li><a href="https://drive.google.com/file/d/1bWEkVoYMCwY8tyGgIF_25EWx_6pMUdaM/view?usp=drive_link" target="_blank">HCF/GCD</a></li>
-                            <!-- Removed NA links as they were empty -->
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Notes Section (from Notes.html) -->
-        <section id="notesSection" class="content-section">
-            <h3 class="text-3xl font-semibold">Notes</h3>
-            <div class="mt-4">
-                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                    Here you'll find direct access to my organized study notes. I've tried to format them clearly to help you grasp key concepts easily.
-                </p>
-                <ul class="list-disc list-inside ml-4 space-y-2">
-                    <li>
-                        <a href="https://docs.google.com/document/d/1--f_GSSGrl8Sgg9weDeHg3lg-BPO1Vaa/edit?usp=drivesdk&ouid=106108087536007250634&rtpof=true&sd=true" target="_blank">ITM PYQ UNIT 1</a>
-                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                            (Link to Google Drive document for ITM Previous Year Questions, Unit 1)
-                        </p>
-                    </li>
-                    <!-- You can add more notes here in properly formatted text or links with descriptions -->
-                    <li>
-                        <h4 class="text-xl font-semibold mt-4 mb-2">My Detailed Notes on Data Structures: Linked Lists</h4>
-                        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                            Linked lists are a fundamental data structure, differing from arrays as they don't store elements in contiguous memory. Instead, each 'node' contains data and a reference (or pointer) to the next node. This structure makes insertions and deletions very efficient, especially at the beginning of the list, as you only need to update pointers. However, accessing an element by its index is less efficient, requiring traversal from the start.
-                            <br><br>
-                            There are several types of linked lists:
-                            <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
-                                <li><strong>Singly Linked List:</strong> Each node points only to the next node. Simple to implement.</li>
-                                <li><strong>Doubly Linked List:</strong> Each node has pointers to both the next and the previous node, allowing bidirectional traversal. More memory-intensive but offers more flexibility.</li>
-                                <li><strong>Circular Linked List:</strong> The last node points back to the first node, forming a circle. Useful for continuous-loop applications.</li>
-                            </ul>
-                            <br>
-                            Understanding the trade-offs between linked lists and arrays (e.g., dynamic size vs. random access) is crucial for choosing the right data structure for your problem.
-                        </p>
-                    </li>
-                </ul>
-            </div>
-        </section>
-    </main>
-
-    <h6 class="text-center text-gray-500 dark:text-gray-400 mt-8"><p id="DarkModetext"></p></h6>
-
-    <!-- Link to external JavaScript file -->
-    <script src="script.js"></script>
-</body>
-</html>
-<!--update mark-->
+<body id="top">
+<header><nav aria-label="Main"><a class="brand" href="/"><b>H</b>HASHGZ</a>
+<div class="links"><a href="/prepfolio/">Prepfolio</a><a href="/harsh-portfolio/">Video portfolio</a><a href="#resources">Resources</a><a href="/harsh-portfolio/#about">About</a></div>
+<button id="theme" aria-label="Switch theme">☾</button></nav></header>
+<main>
+<section class="hero">
+<div><div class="tag">Harsh Khobra</div>
+<h1>Hi, I’m <em>Harsh.</em></h1>
+<p>I share the notes and past papers I’ve collected through college. When I’m away from my books, I edit videos to music.</p>
+<div class="actions"><a class="btn" href="/prepfolio/">Open Prepfolio <span>↗</span></a><a class="btn alt" href="/harsh-portfolio/">▶ Video portfolio</a></div></div>
+<img src="books.svg" alt=""></section>
+<h2>My projects</h2>
+<div class="grid">
+<a class="card tile" href="/prepfolio/"><div><span class="tag">Study library</span><h3>Prepfolio ↗</h3><p>Browse exam papers, worked answers and revision notes for three subjects.</p></div><div class="stat"><b>13</b>papers</div></a>
+<a class="card tile" href="/harsh-portfolio/"><div><span class="tag">Premiere Pro</span><h3>Video editing ↗</h3><p>Watch my automotive reel, short edits and motion tests.</p></div><img src="/harsh-portfolio/thumbs/car-edit.jpg" alt="High-Energy Car Edit"></a>
+</div>
+<section id="resources" class="resources"><h2>College resources</h2>
+<div class="grid"><article class="card" id="contents"><h3>C programs</h3>
+<a href="https://drive.google.com/file/d/1B7XYFAfKnAgp_6ckzN8svOPJ2xjfURQj/view?usp=drive_link" target="_blank" rel="noopener">Greatest number</a>
+<a href="https://drive.google.com/file/d/1zyywmO9hZMn6txCY0XTiUWkjjQE54Buy/view?usp=drive_link" target="_blank" rel="noopener">Vowel check</a>
+<a href="https://drive.google.com/file/d/1ST2Fpf_Emv6MvCgmR9HiTtalgbbE20eL/view?usp=drive_link" target="_blank" rel="noopener">Leap year check</a>
+<a href="https://drive.google.com/file/d/1TmLSLOkF7QcMeTWDM5TkQn4LwtKlmZmf/view?usp=drive_link" target="_blank" rel="noopener">Roots of a quadratic equation</a>
+<a href="https://drive.google.com/file/d/1vW7pEIYicIb4JCuAWPKnqKmvFTWj-Gxz/view?usp=drive_link" target="_blank" rel="noopener">Sum between two numbers</a>
+<a href="https://drive.google.com/file/d/1KgOXpq63YfeW8fr1jiUIQtXVr71cM1ep/view?usp=drive_link" target="_blank" rel="noopener">Average between two numbers</a>
+<a href="https://drive.google.com/file/d/1e9KvZ1cYHR8LX1CuSFFExyQRUIZNpH6j/view?usp=drive_link" target="_blank" rel="noopener">Multiplication table</a>
+<a href="https://drive.google.com/file/d/1bWEkVoYMCwY8tyGgIF_25EWx_6pMUdaM/view?usp=drive_link" target="_blank" rel="noopener">Highest common factor (GCD)</a>
+</article>
+<article class="card" id="notes"><h3>Notes &amp; revision</h3>
+<a href="https://docs.google.com/document/d/1--f_GSSGrl8Sgg9weDeHg3lg-BPO1Vaa/edit?usp=drivesdk&amp;ouid=106108087536007250634&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">ITM · Unit 1 past questions</a>
+<a href="/prepfolio/study.html?view=notes">Semester 8 · Full notes</a>
+<a href="/prepfolio/study.html?view=repeated">Repeated questions</a>
+<a href="/prepfolio/study.html?view=revision">Quick revision</a>
+<details open><summary>Data structures · Linked lists</summary>
+<p>Each node stores a value and a link to the next node. To insert at the head, point the new node to the old head and update the head pointer. That takes constant time. Finding an item by position can take a full traversal.</p>
+<p>A singly linked list moves forward. A doubly linked list adds a previous pointer. In a circular list, the last node links back to the first.</p></details>
+</article></div></section>
+</main>
+<footer><span>Harsh Khobra · HASHGZ</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
